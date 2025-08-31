@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
-import { Heart, X, Check, User, Settings } from 'lucide-react-native';
+import { Heart, Trash2, CheckCircle } from 'lucide-react-native';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { colors } from '@/types/colors';
 
 export default function TabLayout() {
   const { t } = useLanguage();
@@ -36,8 +37,10 @@ export default function TabLayout() {
         options={{
           title: t('tabs.refused'),
           tabBarIcon: ({ size, color }) => (
-            <X size={size} color={color} />
+            <Trash2 size={size} color={color} />
           ),
+          // Hide tab bar on Refused page
+          tabBarStyle: { display: 'none' },
         }}
       />
       <Tabs.Screen
@@ -47,6 +50,8 @@ export default function TabLayout() {
           tabBarIcon: ({ size, color }) => (
             <Heart size={size} color={color} />
           ),
+          // Hide tab bar on Home to let the unified footer occupy the bottom
+          tabBarStyle: { display: 'none' },
         }}
       />
       <Tabs.Screen
@@ -54,8 +59,10 @@ export default function TabLayout() {
         options={{
           title: t('tabs.chosen'),
           tabBarIcon: ({ size, color }) => (
-            <Check size={size} color={color} />
+            <CheckCircle size={size} color={color} />
           ),
+          // Hide tab bar on Chosen page
+          tabBarStyle: { display: 'none' },
         }}
       />
     </Tabs>

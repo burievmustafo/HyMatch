@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Ima
 import { useUser } from '@/contexts/UserContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useRouter } from 'expo-router';
-import { CreditCard as Edit, User as UserIcon, Mail, Phone, MapPin, Calendar, Briefcase, X, Eye, Clock } from 'lucide-react-native';
+import { CreditCard as Edit, User as UserIcon, Mail, Phone, MapPin, Calendar, Briefcase, X } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from './_layout';
 
@@ -15,7 +15,7 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView style={[styles.container, theme === 'dark' && { backgroundColor: '#18181b' }]}>
       <LinearGradient
-        colors={theme === 'dark' ? ['#222', '#111'] : ['#10B981', '#059669']}
+        colors={['#C79E6B', '#C79E6B']}
         style={styles.header}
       >
         <View style={styles.headerContent}>
@@ -38,17 +38,6 @@ export default function ProfileScreen() {
       <ScrollView style={[styles.content, theme === 'dark' && { backgroundColor: '#18181b' }]} showsVerticalScrollIndicator={false}>
         {user ? (
           <View style={[styles.profileCard, theme === 'dark' && { backgroundColor: '#27272a' }]}>
-            {/* Profile View Statistics */}
-            <View style={styles.statsRow}>
-              <View style={styles.statsItem}>
-                <Eye size={18} color="#10B981" style={{ marginRight: 4 }} />
-                <Text style={styles.statsText}>Views: 7</Text>
-              </View>
-              <View style={styles.statsItem}>
-                <Clock size={18} color="#10B981" style={{ marginRight: 4, marginLeft: 16 }} />
-                <Text style={styles.statsText}>Last: 3d ago</Text>
-              </View>
-            </View>
             <View style={styles.profileHeader}>
               {user.profilePicture ? (
                 <Image source={{ uri: user.profilePicture }} style={styles.avatar} />
@@ -100,6 +89,18 @@ export default function ProfileScreen() {
                   <Text style={styles.infoLabel}>{t('profile.preferredDays')}</Text>
                   <Text style={[styles.infoValue, theme === 'dark' && { color: '#a1a1aa' }]}>
                     {user.preferredDays?.join(', ') || 'Not set'}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={styles.infoCard}>
+                <View style={styles.infoIcon}>
+                  <Text style={styles.cityIcon}>町</Text>
+                </View>
+                <View style={styles.infoContent}>
+                  <Text style={styles.infoLabel}>市区町村</Text>
+                  <Text style={[styles.infoValue, theme === 'dark' && { color: '#a1a1aa' }]}>
+                    {user.city || '未設定'}
                   </Text>
                 </View>
               </View>
@@ -341,25 +342,9 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
     color: '#ffffff',
   },
-  statsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 16,
-    gap: 8,
-  },
-  statsItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    minWidth: 0,
-    flexShrink: 1,
-  },
-  statsText: {
-    fontSize: 15,
-    color: '#374151',
-    fontFamily: 'Inter-Medium',
-    flexShrink: 1,
-    maxWidth: 100,
-    overflow: 'hidden',
+  cityIcon: {
+    fontSize: 20,
+    fontFamily: 'Inter-Bold',
+    color: '#10B981',
   },
 });

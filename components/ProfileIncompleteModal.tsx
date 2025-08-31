@@ -49,7 +49,7 @@ export function ProfileIncompleteModal() {
           
           <Text style={styles.title}>{t('profile.incomplete')}</Text>
           <Text style={styles.message}>
-            Complete your profile to get better job matches and increase your chances of being hired.
+            {t('modal.profileCompleteMessage')}
           </Text>
           
           <TouchableOpacity style={styles.completeButton} onPress={handleComplete}>
@@ -57,7 +57,7 @@ export function ProfileIncompleteModal() {
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.laterButton} onPress={handleDismiss}>
-            <Text style={styles.laterButtonText}>Later</Text>
+            <Text style={styles.laterButtonText}>{t('modal.later')}</Text>
           </TouchableOpacity>
         </View>
       </View>

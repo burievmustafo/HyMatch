@@ -9,12 +9,11 @@ interface JobContextType {
   addApplication: (jobId: string, status: 'chosen' | 'refused') => void;
   getChosenJobs: () => Job[];
   getRefusedJobs: () => Job[];
-  filters: JobFilters;
-  setFilters: (filters: JobFilters) => void;
-  sortBy: SortOption;
-  setSortBy: (sort: SortOption) => void;
+  removeApplication: (jobId: string) => void;
+  clearApplications: () => void;
 }
 
+// Legacy interfaces - kept for backward compatibility
 export interface JobFilters {
   jobTypes: string[];
   wageRange: [number, number];
@@ -29,13 +28,6 @@ const JobContext = createContext<JobContextType | undefined>(undefined);
 export function JobProvider({ children }: { children: ReactNode }) {
   const [jobs] = useState<Job[]>(mockJobs);
   const [applications, setApplications] = useState<JobApplication[]>([]);
-  const [filters, setFilters] = useState<JobFilters>({
-    jobTypes: [],
-    wageRange: [0, 5000],
-    japaneseLevels: [],
-    workDays: [],
-  });
-  const [sortBy, setSortBy] = useState<SortOption>('date');
 
   const addApplication = (jobId: string, status: 'chosen' | 'refused') => {
     const newApplication: JobApplication = {
@@ -47,6 +39,12 @@ export function JobProvider({ children }: { children: ReactNode }) {
     };
     setApplications(prev => [...prev, newApplication]);
   };
+
+  const removeApplication = (jobId: string) => {
+    setApplications(prev => prev.filter(app => app.jobId !== jobId));
+  };
+
+  const clearApplications = () => setApplications([]);
 
   const getChosenJobs = () => {
     const chosenJobIds = applications
@@ -69,10 +67,8 @@ export function JobProvider({ children }: { children: ReactNode }) {
       addApplication,
       getChosenJobs,
       getRefusedJobs,
-      filters,
-      setFilters,
-      sortBy,
-      setSortBy,
+      removeApplication,
+      clearApplications,
     }}>
       {children}
     </JobContext.Provider>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface WorkDayBadgeProps {
   day: string;
@@ -7,21 +8,40 @@ interface WorkDayBadgeProps {
 }
 
 export function WorkDayBadge({ day, size = 'normal' }: WorkDayBadgeProps) {
+  const { t } = useLanguage();
   const isWeekend = day === 'Sat' || day === 'Sun';
   const isSmall = size === 'small';
-  
+  const isGrey = day === 'Wed' || day === 'Thu'; // 1-2 ta badge uchun kulrang rang
+
+  const englishDay = day;
+  const japaneseDay = t(`days.${day.toLowerCase().slice(0, 3)}`);
+
   return (
-    <View style={[
-      styles.badge,
-      isWeekend && styles.weekendBadge,
-      isSmall && styles.smallBadge
-    ]}>
-      <Text style={[
-        styles.text,
-        isWeekend && styles.weekendText,
-        isSmall && styles.smallText
-      ]}>
-        {day}
+    <View
+      style={[
+        styles.badge,
+        isWeekend && styles.weekendBadge,
+        isGrey && styles.greyBadge,
+        isSmall && styles.smallBadge,
+      ]}
+    >
+      <Text
+        style={[
+          styles.englishText,
+          isWeekend && styles.weekendText,
+          isSmall && styles.smallEnglishText,
+        ]}
+      >
+        {englishDay}
+      </Text>
+      <Text
+        style={[
+          styles.japaneseText,
+          isWeekend && styles.weekendText,
+          isSmall && styles.smallJapaneseText,
+        ]}
+      >
+        {japaneseDay}
       </Text>
     </View>
   );
@@ -29,32 +49,49 @@ export function WorkDayBadge({ day, size = 'normal' }: WorkDayBadgeProps) {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-    backgroundColor: '#e5e7eb',
-    marginRight: 8,
-    marginBottom: 8,
+    width: 43,
+    height: 43,
+    borderRadius: 22,
+    backgroundColor: '#e8a63f',
+    marginRight: 6,
+    marginBottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   smallBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     marginRight: 4,
-    marginBottom: 4,
+    marginBottom: 0,
   },
   weekendBadge: {
-    backgroundColor: '#fee2e2',
+    backgroundColor: '#9ca3af',
   },
-  text: {
+  greyBadge: {
+    backgroundColor: '#a3a6a0',
+  },
+  englishText: {
     fontSize: 12,
-    fontFamily: 'Inter-SemiBold',
-    color: '#374151',
+    fontFamily: 'Inter-Bold',
+    color: '#ffffff',
+    lineHeight: 14,
   },
-  smallText: {
+  japaneseText: {
     fontSize: 10,
+    fontFamily: 'Inter-Medium',
+    color: '#ffffff',
+    lineHeight: 12,
+  },
+  smallEnglishText: {
+    fontSize: 10,
+    lineHeight: 12,
+  },
+  smallJapaneseText: {
+    fontSize: 8,
+    lineHeight: 10,
   },
   weekendText: {
-    color: '#dc2626',
+    color: '#ffffff',
   },
 });

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Modal, FlatList } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Modal, FlatList, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Menu, User, Globe, Check, X, Settings } from 'lucide-react-native';
+import { User, X, Settings } from 'lucide-react-native';
 
 export function HamburgerMenu() {
   const router = useRouter();
@@ -46,10 +46,14 @@ export function HamburgerMenu() {
   return (
     <>
       <TouchableOpacity
-        style={styles.menuButton}
+        style={[styles.menuButton, { backgroundColor: '#c5a06d' }]}
         onPress={() => setIsVisible(true)}
       >
-        <Menu size={24} color="#ffffff" />
+        <Image
+          source={require('../assets/images/icon/menu.png')}
+          style={{ width: 24, height: 24 }}
+          resizeMode="contain"
+        />
       </TouchableOpacity>
 
       <Modal
@@ -65,7 +69,7 @@ export function HamburgerMenu() {
         >
           <View style={styles.menuContainer}>
             <View style={styles.menuHeader}>
-              <Text style={styles.menuTitle}>Menu</Text>
+              <Text style={styles.menuTitle}>{t('menu.title')}</Text>
               <TouchableOpacity
                 style={styles.closeButton}
                 onPress={() => setIsVisible(false)}
